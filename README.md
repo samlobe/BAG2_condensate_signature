@@ -22,7 +22,10 @@ This repository reproduces the protein language model analysis used to study pro
 - `model_development/docs`: reproduction notes
 
 ## Installation
-Create the BAG2 environment and install the companion structural package first.
+Create the BAG2 environment and install the companion structural package first. The structural toolkit is available here:
+- https://github.com/samlobe/structural-hierarchical-embed
+
+If you cloned both repositories side by side, you can install it with:
 
 ```bash
 conda env create -f environment.yml
@@ -30,7 +33,7 @@ conda activate bag2-condensate-signature
 pip install -e ../structural-hierarchical-embed
 ```
 
-If you are working from released repositories rather than sibling checkouts, install the released `structural-hierarchical-embed` package before running this repository.
+If you are working from released repositories rather than sibling checkouts, install `structural-hierarchical-embed` from its public repository before running this repository.
 
 ## Quick start
 After activating the `bag2-condensate-signature` environment, regenerate the main manuscript summaries and panel-G style figure from the saved intermediates already included in this repository:

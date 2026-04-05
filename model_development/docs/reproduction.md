@@ -1,6 +1,10 @@
 # Reproducing the IFN BAG2 analysis
 
 ## 1. Install dependencies
+The companion structural toolkit is available at:
+- https://github.com/samlobe/structural-hierarchical-embed
+
+If both repositories are cloned side by side:
 ```bash
 conda env create -f environment.yml
 conda activate bag2-condensate-signature
