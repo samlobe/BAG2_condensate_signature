@@ -1,0 +1,19 @@
+{
+  "n_proteins": 730,
+  "n_pos": 349,
+  "n_neg": 381,
+  "embedding_dim": 1536,
+  "device": "cuda",
+  "model": "ESM3_sm_open_v0",
+  "mode": "sequence_only",
+  "embedding_method": "esm3_direct_forward",
+  "labels_path": "model_development/data/processed/protein_label_expression_ifn_partition_merged.tsv",
+  "fasta_path": "model_development/data/raw/uniprot_canonical_sequences.fasta",
+  "min_length": null,
+  "max_length": 1800,
+  "protein_ids": null,
+  "max_batch_tokens": 4096,
+  "total_batches": 302,
+  "total_elapsed_sec": 156.45128545700027,
+  "mean_amortized_sec_per_protein": 0.11483872940822687
+}

@@ -1,0 +1,13 @@
+metric	value
+workbook	BAG2_IFN_signature.xlsx
+sheet	Intersections
+sheet_columns	whole cell IFN|APEX2-BAG2 IFN
+n_whole_cell_ifn_unique	489
+n_apex_bag2_ifn_unique	401
+n_overlap_whole_and_apex	76
+n_whole_only_negatives	413
+n_apex_only_positives	325
+n_cohort_total	814
+n_positive	401
+n_negative	413
+n_with_expression_features	778

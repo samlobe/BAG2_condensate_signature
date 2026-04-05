@@ -1,0 +1,12 @@
+{
+  "labels_tsv": "model_development/data/processed/ifn_partition_cohort_membership.tsv",
+  "embeddings_tsv": "model_development/data/interim/shembed_batch_runs/ifn_partition_le1800_seqstruct_keepall/batch_embeddings_full_structure.tsv",
+  "length_cutoff": 1800,
+  "n_rows": 730,
+  "n_pos": 349,
+  "n_neg": 381,
+  "embedding_dim": 1536,
+  "n_labels_after_cutoff": 730,
+  "n_embeddings_input": 730,
+  "n_merged_missing_from_embeddings": 0
+}

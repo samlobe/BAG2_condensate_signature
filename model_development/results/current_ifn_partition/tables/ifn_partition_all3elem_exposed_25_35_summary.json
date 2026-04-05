@@ -1,0 +1,16 @@
+{
+  "n_total": 7768,
+  "n_proteins": 713,
+  "pattern_counts": {
+    "CHC": 2643,
+    "HCH": 1827,
+    "CEC": 1289,
+    "HCE": 736,
+    "ECE": 576,
+    "ECH": 569,
+    "CEH": 54,
+    "EHC": 54,
+    "HEC": 11,
+    "CHE": 9
+  }
+}

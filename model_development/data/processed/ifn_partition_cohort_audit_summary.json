@@ -1,0 +1,14 @@
+{
+  "labels_path": "model_development/data/processed/protein_label_expression_ifn_partition_merged.tsv",
+  "fasta_path": "model_development/data/raw/uniprot_canonical_sequences.fasta",
+  "pdb_dir": "model_development/data/raw/alphafolddb_ifn_partition_structures_le1800",
+  "fallback_pdb_dir": "",
+  "n_total": 814,
+  "n_pos": 401,
+  "n_neg": 413,
+  "n_expr_mapped": 767,
+  "n_sequence_le_1800": 730,
+  "n_local_structure_le_1800": 730,
+  "n_any_structure_le_1800": 730,
+  "n_missing_structure_le_1800": 0
+}

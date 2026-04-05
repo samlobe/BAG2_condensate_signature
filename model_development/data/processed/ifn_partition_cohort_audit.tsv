@@ -1,0 +1,20 @@
+scope	label	n	n_pos	n_neg
+all	positive	401		
+expr_mapped	positive	358		
+sequence_available	positive	358		
+length_le_1800	positive	349		
+sequence_le_1800	positive	349		
+structure_local	positive	349		
+structure_local_le_1800	positive	349		
+all	negative	413		
+expr_mapped	negative	409		
+sequence_available	negative	412		
+length_le_1800	negative	381		
+sequence_le_1800	negative	381		
+structure_local	negative	381		
+structure_local_le_1800	negative	381		
+cohort_all	combined	814	401.0	413.0
+cohort_expr_mapped	combined	767	358.0	409.0
+cohort_sequence_le_1800	combined	730	349.0	381.0
+cohort_structure_local_le_1800	combined	730	349.0	381.0
+cohort_structure_any_le_1800	combined	730	349.0	381.0
