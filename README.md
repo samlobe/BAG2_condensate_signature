@@ -1,62 +1,28 @@
 # BAG2_condensate_signature
 
-This repository contains the manuscript-facing code and curated intermediate artifacts for the IFN BAG2 condensate recruitment analysis.
+Code and curated analysis artifacts for the BAG2 interferon manuscript.
 
-The public scope of this repo is intentionally narrow:
-- the current IFN-partition cohort definition
-- full-protein ESM3-based classification of BAG2 condensate partitioning
-- local motif scoring and acidic-signature analysis
-- figure regeneration from curated plot-ready tables
+This repository reproduces the protein-language-model analysis used to study protein partitioning into BAG2 condensates under IFN treatment. The public workflow centers on a full-protein ESM3 sequence+structure classifier and a downstream local-motif analysis showing enrichment of acidic residues in high-scoring structured motifs.
 
-Older exploratory branches (IDR-first analyses, legacy matched-negative branches, and ad hoc local outputs) are intentionally excluded from the public release branch.
+## What is in this repository
+- derived IFN-partition cohort tables
+- processed full-protein embedding tables used for the manuscript analyses
+- trained BAG2 classifier artifacts
+- model evaluation summaries and ranked-protein tables
+- compact local-motif score tables and plot-ready figure inputs
+- PyMOL scripts for representative motif renderings
 
-## Companion repository
-This project depends on the standalone structural toolkit:
-- `structural-hierarchical-embed`
-
-That repository is responsible for:
-- residue/element/composite hierarchy construction
-- full-protein sequence and sequence+structure embeddings
-- filtered local motif embeddings
-
-This BAG2 repo is responsible for:
-- cohort construction from the derived IFN label table
-- model training and evaluation
-- ranking and motif scoring
-- manuscript statistics and figure generation
-
-## Reproducibility modes
-### Fast path: reproduce the manuscript outputs from curated artifacts
-Use the processed tables and saved model artifacts already included here to regenerate:
-- model evaluation summaries
-- ranked proteins
-- acidic-signature statistics
-- panel-ready plot data and figures
-
-See:
-- `model_development/docs/reproduction.md`
-- `Makefile`
-
-### Heavy path: rebuild from public inputs
-Starting from the derived cohort table plus sequence/structure inputs, you can rebuild:
-- full-protein sequence embeddings
-- full-protein sequence+structure tables
-- saved BAG2 model artifacts
-- rankings
-- filtered exposed 25-35 aa 3-element motif analysis
-
-The heavy path intentionally embeds only filtered exposed motifs and does **not** require shipping all motif embeddings.
-
-## Layout
-- `model_development/data/processed`: derived cohort tables and curated intermediate model tables
-- `model_development/data/raw`: small public raw inputs used by the workflow
-- `model_development/models`: saved BAG2 logistic-regression artifacts
-- `model_development/results/current_ifn_partition`: manuscript-facing tables, figures, PyMOL scripts, and metric summaries
-- `model_development/scripts`: reproducible analysis scripts for the current manuscript branch
-- `model_development/docs`: reproduction notes and release manifest
+## Repository layout
+- `model_development/data/raw`: small raw inputs distributed with the workflow
+- `model_development/data/processed`: derived cohort tables and saved model input tables
+- `model_development/data/interim`: ignored scratch space for regenerated hierarchy outputs
+- `model_development/models`: saved BAG2 classifier artifacts
+- `model_development/results/current_ifn_partition`: manuscript-facing figures, tables, metrics, and PyMOL scripts
+- `model_development/scripts`: analysis scripts for the current manuscript workflow
+- `model_development/docs`: reproduction notes
 
 ## Installation
-Create a Python 3.11 environment and install the companion structural package first.
+Create the BAG2 environment and install the companion structural package first.
 
 ```bash
 conda env create -f environment.yml
@@ -64,27 +30,61 @@ conda activate bag2-condensate-signature
 pip install -e ../structural-hierarchical-embed
 ```
 
-If you are installing from tagged public releases instead of sibling checkouts, install the released `structural-hierarchical-embed` package first and then use this repository normally.
+If you are working from released repositories rather than sibling checkouts, install the released `structural-hierarchical-embed` package before running this repository.
 
 ## Quick start
+To regenerate the main manuscript summaries and panel-G style figure from the saved intermediates already included in this repository:
+
 ```bash
 make fastpath
 ```
 
-That target regenerates the key manuscript-facing summaries and the acidic-motif figure from the curated artifacts already tracked in this repository.
+## Saved intermediates used by the fast path
+The fast path does not recompute embeddings. It uses the following tracked artifacts:
 
-## Data release guidance
-This repo keeps lightweight manuscript-relevant tables in git. Larger optional artifacts should go to the BAG2 Zenodo data bundle, not the git history.
+### Cohort and processed model tables
+- `model_development/data/processed/protein_label_expression_ifn_partition_merged.tsv`
+- `model_development/data/processed/ifn_partition_expr_le1800.tsv`
+- `model_development/data/processed/ifn_partition_fullprotein_esm3_sequence_batched_le1800.tsv`
+- `model_development/data/processed/ifn_partition_fullprotein_esm3_seqstruct_keepall_le1800.tsv`
 
-Recommended Zenodo bundle contents:
-- derived cohort tables and audit summaries
-- saved BAG2 model artifacts
-- model evaluation summaries and split metrics
-- ranked protein tables
-- motif summary/statistics tables
-- plot-ready TSVs and final manuscript PNGs
+### Saved model artifacts
+- `model_development/models/bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit.json`
+- `model_development/models/bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit.npz`
 
-Not recommended for git or Zenodo unless specifically needed:
-- bulk motif embedding dumps
-- temporary AFDB downloads
-- exploratory archives
+### Compact motif and figure inputs
+- `model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_exposed_25_35_scored_compact.tsv`
+- `model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_frac_negative_total_top2pct_plotdata_current.tsv`
+- `model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_frac_negative_total_minimal.tsv`
+
+## Downloading sequences and structures
+The repository includes a canonical FASTA file used in the manuscript workflow. If you want to regenerate those raw inputs yourself, use the helper scripts below.
+
+### Download canonical UniProt FASTAs
+```bash
+python model_development/scripts/fetch_uniprot_fasta_for_label_table.py \
+  --labels model_development/data/processed/protein_label_expression_ifn_partition_merged.tsv \
+  --out-fasta model_development/data/raw/uniprot_canonical_sequences.fasta \
+  --status-out model_development/data/processed/uniprot_fasta_download_status.tsv
+```
+
+### Download AlphaFoldDB structures
+```bash
+python model_development/scripts/fetch_afdb_for_label_table.py \
+  --labels model_development/data/processed/protein_label_expression_ifn_partition_merged.tsv \
+  --download-dir model_development/data/raw/alphafolddb_ifn_partition_structures_le1800 \
+  --status-out model_development/data/processed/ifn_partition_afdb_download_status.tsv
+```
+
+## Full reproduction
+`model_development/docs/reproduction.md` contains both:
+- a fast path using the saved intermediates in this repo
+- a heavier rerun path starting from the published cohort table plus downloaded FASTAs and AlphaFoldDB structures
+
+## Main manuscript outputs
+Useful starting points:
+- model summary: `model_development/results/current_ifn_partition/metrics/lr_l1_l2_ifn_partition_fullprotein_esm3_models_20seeds_summary.tsv`
+- ranked proteins: `model_development/results/current_ifn_partition/tables/ifn_partition_esm3_seqstruct_keepall_fullfit_top10_positives.tsv`
+- motif statistics: `model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_exposed_25_35_overall_stats.tsv`
+- panel G plot data: `model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_frac_negative_total_top2pct_plotdata_current.tsv`
+- panel G figure: `model_development/results/current_ifn_partition/figures/ifn_partition_all3elem_frac_negative_total_boxplot_top2pct_minmax_relabel.png`

@@ -1,14 +1,16 @@
 # model_development
 
-This directory contains the current IFN-partition manuscript workflow.
+This directory contains the public manuscript workflow for the IFN BAG2 condensate analysis.
 
 ## Directory guide
-- `data/raw`: small public raw inputs used by the workflow
-- `data/processed`: derived cohort tables and curated model input tables
-- `data/interim`: ignored scratch space for regenerated structural hierarchy outputs and filtered motif embeddings
+- `data/raw`: raw input files distributed with the workflow or fetched from public sources
+- `data/processed`: derived cohort tables and saved model input tables
+- `data/interim`: ignored scratch space for regenerated hierarchy outputs and filtered motif embeddings
 - `models`: saved BAG2 classifier artifacts
 - `results/current_ifn_partition`: manuscript-facing outputs organized into `figures/`, `metrics/`, `tables/`, `pymol/`, and `scripts/`
-- `scripts`: reproducible command-line scripts for the current manuscript branch
-- `docs`: reproduction instructions and release manifest
+- `scripts`: command-line analysis scripts
+- `docs`: reproduction notes
 
-The intended public workflow is documented in `docs/reproduction.md`.
+## Typical use
+- Run `make fastpath` from the repository root to regenerate the main manuscript summaries from saved intermediates.
+- Follow `docs/reproduction.md` if you want to download FASTAs/structures and rerun the heavier workflow.
