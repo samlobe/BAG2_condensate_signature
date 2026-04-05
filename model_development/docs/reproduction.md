@@ -8,7 +8,7 @@ pip install -e ../structural-hierarchical-embed
 ```
 
 ## 2. Fast path: regenerate manuscript outputs from saved intermediates
-From the repository root:
+After activating the `bag2-condensate-signature` environment above, run the following from the repository root:
 
 ```bash
 make fastpath

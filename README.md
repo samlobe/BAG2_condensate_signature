@@ -33,7 +33,7 @@ pip install -e ../structural-hierarchical-embed
 If you are working from released repositories rather than sibling checkouts, install the released `structural-hierarchical-embed` package before running this repository.
 
 ## Quick start
-To regenerate the main manuscript summaries and panel-G style figure from the saved intermediates already included in this repository:
+After activating the `bag2-condensate-signature` environment, regenerate the main manuscript summaries and panel-G style figure from the saved intermediates already included in this repository:
 
 ```bash
 make fastpath
