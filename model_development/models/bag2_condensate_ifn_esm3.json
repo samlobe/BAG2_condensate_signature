@@ -1777,5 +1777,5 @@
   "n_pos": 349,
   "n_neg": 381,
   "n_selected_features": 223,
-  "artifact_npz": "model_development/models/bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit.npz"
+  "artifact_npz": "model_development/models/bag2_condensate_ifn_esm3.npz"
 }

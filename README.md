@@ -2,7 +2,7 @@
 
 Code and curated analysis artifacts for the BAG2 interferon manuscript.
 
-This repository reproduces the protein-language-model analysis used to study protein partitioning into BAG2 condensates under IFN treatment. The public workflow centers on a full-protein ESM3 sequence+structure classifier and a downstream local-motif analysis showing enrichment of acidic residues in high-scoring structured motifs.
+This repository reproduces the protein language model analysis used to study protein partitioning into BAG2 condensates under IFN treatment. The public workflow centers on a full-protein ESM3 sequence+structure classifier and a downstream local-motif analysis showing enrichment of acidic residues in high-scoring structured motifs.
 
 ## What is in this repository
 - derived IFN-partition cohort tables
@@ -49,8 +49,8 @@ The fast path does not recompute embeddings. It uses the following tracked artif
 - `model_development/data/processed/ifn_partition_fullprotein_esm3_seqstruct_keepall_le1800.tsv`
 
 ### Saved model artifacts
-- `model_development/models/bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit.json`
-- `model_development/models/bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit.npz`
+- `model_development/models/bag2_condensate_ifn_esm3.json`
+- `model_development/models/bag2_condensate_ifn_esm3.npz`
 
 ### Compact motif and figure inputs
 - `model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_exposed_25_35_scored_compact.tsv`

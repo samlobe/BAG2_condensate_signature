@@ -18,14 +18,14 @@ This uses the tracked processed tables and saved model artifacts already include
 - 20-split protein-level model summaries
 - 5-fold OOF summaries
 - full-fit ranked protein tables
-- omnibus acidic-signature statistics for exposed 25-35 aa 3-element motifs
+- acidic-signature statistics for exposed 25-35 aa 3-element motifs
 - the panel-G fraction-negative figure
 
 The key saved intermediates are:
 - `model_development/data/processed/ifn_partition_expr_le1800.tsv`
 - `model_development/data/processed/ifn_partition_fullprotein_esm3_sequence_batched_le1800.tsv`
 - `model_development/data/processed/ifn_partition_fullprotein_esm3_seqstruct_keepall_le1800.tsv`
-- `model_development/models/bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit.{json,npz}`
+- `model_development/models/bag2_condensate_ifn_esm3.{json,npz}`
 - `model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_exposed_25_35_scored_compact.tsv`
 
 ## 3. Optional raw-input download
@@ -120,7 +120,7 @@ python model_development/scripts/make_bag2_l1l2_oof_rankings.py \
 
 python model_development/scripts/rank_with_bag2_artifact.py \
   --table model_development/data/processed/ifn_partition_fullprotein_esm3_seqstruct_keepall_le1800.tsv \
-  --artifact model_development/models/bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit \
+  --artifact model_development/models/bag2_condensate_ifn_esm3 \
   --out-prefix current_ifn_partition/tables/ifn_partition_esm3_seqstruct_keepall
 ```
 

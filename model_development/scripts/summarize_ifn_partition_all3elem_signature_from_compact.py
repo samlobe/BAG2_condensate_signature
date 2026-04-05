@@ -44,7 +44,7 @@ def summarize_split(df: pd.DataFrame, feature: str, label: str) -> dict[str, obj
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description='Regenerate omnibus acidic-signature summary tables from a compact scored-motif table.')
+    p = argparse.ArgumentParser(description='Regenerate acidic-signature summary tables from a compact scored-motif table.')
     p.add_argument('--input-tsv', type=Path, default=Path('model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_exposed_25_35_scored_compact.tsv'))
     p.add_argument('--out-prefix', type=Path, default=Path('model_development/results/current_ifn_partition/tables/ifn_partition_all3elem_exposed_25_35'))
     args = p.parse_args()

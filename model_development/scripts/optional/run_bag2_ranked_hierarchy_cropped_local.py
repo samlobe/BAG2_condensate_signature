@@ -116,7 +116,7 @@ def main() -> None:
     p.add_argument("--pdb-dir", type=Path, default=ROOT / "model_development" / "data" / "raw" / "alphafolddb_ifn_partition_structures_le1800")
     p.add_argument("--run-root", type=Path, default=ROOT / "model_development" / "data" / "interim" / "shembed_runs" / "ranked_top_proteins")
     p.add_argument("--out-dir", type=Path, default=ROOT / "model_development" / "results" / "current_ifn_partition" / "tables")
-    p.add_argument("--artifact", type=Path, default=ROOT / "model_development" / "models" / "bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit")
+    p.add_argument("--artifact", type=Path, default=ROOT / "model_development" / "models" / "bag2_condensate_ifn_esm3")
     p.add_argument("--top-n", type=int, default=5)
     p.add_argument("--min-element-length", type=int, default=5)
     p.add_argument("--min-composite-length", type=int, default=10)

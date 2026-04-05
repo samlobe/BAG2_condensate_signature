@@ -15,7 +15,7 @@ This directory contains the command-line entrypoints used by the public BAG2 man
 - `build_structure_tables_batch.py`: build structure-only hierarchy tables from PDBs
 - `collect_filtered_composite_candidates.py`: select exposed 25-35 aa 3-element motif candidates
 - `embed_filtered_composites_seqstruct.py`: embed the filtered local motif candidates
-- `analyze_ifn_partition_all3elem_negative_signature.py`: heavy-path recomputation of the omnibus acidic-motif analysis
+- `analyze_ifn_partition_all3elem_negative_signature.py`: heavy-path recomputation of the acidic-motif analysis
 - `summarize_ifn_partition_all3elem_signature_from_compact.py`: manuscript-facing summary from the saved compact motif table
 - `predict_bag2_esm3.py`: score a new full protein from a PDB, sequence, or embedding row
 - `score_hierarchical_embeddings_with_bag2_model.py`: score local element/composite embeddings from a hierarchy run
@@ -27,7 +27,7 @@ We did not start with only acidic residues. Earlier exploratory analyses conside
 - exposed-only composition features
 - net-charge summaries
 
-The public manuscript workflow keeps the final omnibus analysis focused on acidic and charge-related features because those were the strongest and most stable signals after rebuilding the IFN-partition cohort.
+The public manuscript workflow keeps the final main analysis focused on acidic and charge-related features because those were the strongest and most stable signals after rebuilding the IFN-partition cohort.
 
 ## Optional helpers
 The `optional/` subdirectory contains scripts that are useful for reconstruction or follow-up work but are not needed for the main public workflow described in the README.

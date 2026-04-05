@@ -57,8 +57,8 @@ def main() -> None:
     p.add_argument('--out', type=Path, default=None)
     args = p.parse_args()
 
-    default_struct = ROOT / 'model_development' / 'models' / 'bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit'
-    default_seq = ROOT / 'model_development' / 'models' / 'bag2_ifn_partition_esm3_sequence_le1800_l1l2_fullfit'
+    default_struct = ROOT / 'model_development' / 'models' / 'bag2_condensate_ifn_esm3'
+    default_seq = ROOT / 'model_development' / 'models' / 'bag2_condensate_ifn_esm3_sequence_only'
 
     input_kind = None
     if args.pdb is not None:

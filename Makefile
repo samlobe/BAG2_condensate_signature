@@ -22,7 +22,7 @@ rankings:
 	mkdir -p model_development/results/current_ifn_partition/tables
 	$(PYTHON) model_development/scripts/rank_with_bag2_artifact.py \
 		--table model_development/data/processed/ifn_partition_fullprotein_esm3_seqstruct_keepall_le1800.tsv \
-		--artifact model_development/models/bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit \
+		--artifact model_development/models/bag2_condensate_ifn_esm3 \
 		--out-prefix current_ifn_partition/tables/ifn_partition_esm3_seqstruct_keepall
 
 motif-summary:

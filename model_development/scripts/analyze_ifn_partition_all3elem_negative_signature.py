@@ -49,11 +49,11 @@ def summarize_split(df: pd.DataFrame, feature: str, label: str) -> dict:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Analyze omnibus acidic signature across all exposed 3-element motifs.")
+    p = argparse.ArgumentParser(description="Analyze acidic signature across all exposed 3-element motifs.")
     p.add_argument(
         "--artifact",
         type=Path,
-        default=ROOT / "model_development" / "models" / "bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit",
+        default=ROOT / "model_development" / "models" / "bag2_condensate_ifn_esm3",
     )
     p.add_argument(
         "--cohort-table",
