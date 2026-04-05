@@ -115,7 +115,7 @@ def main() -> None:
     p.add_argument(
         "--artifact",
         type=Path,
-        default=ROOT / "model_development" / "models" / "bag2_ifn_esm3_seqstruct_keepall_le1800_l1l2_fullfit",
+        default=ROOT / "model_development" / "models" / "bag2_ifn_partition_esm3_seqstruct_keepall_le1800_l1l2_fullfit",
         help="Artifact base path without .json/.npz, or with either suffix",
     )
     p.add_argument(

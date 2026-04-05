@@ -76,6 +76,46 @@ python model_development/scripts/fetch_afdb_for_label_table.py \
   --status-out model_development/data/processed/ifn_partition_afdb_download_status.tsv
 ```
 
+## Scoring a new protein or a new PDB
+After activating the `bag2-condensate-signature` environment and installing `structural-hierarchical-embed`, you can score new inputs directly.
+
+### Score a full protein from a PDB
+This produces a whole-protein BAG2 condensate score from a single AlphaFold-style PDB.
+
+```bash
+python model_development/scripts/predict_bag2_esm3.py \
+  --pdb path/to/AF-P12345-F1-model.pdb \
+  --protein-id P12345
+```
+
+### Score a full protein from sequence only
+```bash
+python model_development/scripts/predict_bag2_esm3.py \
+  --fasta path/to/P12345.fasta
+```
+
+### Score local motifs from a new PDB
+First build the hierarchy and local embeddings with the structural toolkit:
+
+```bash
+shembed analyze-protein \
+  --pdb path/to/AF-P12345-F1-model.pdb \
+  --fasta path/to/P12345.fasta \
+  --protein-id P12345 \
+  --out model_development/data/interim/example_P12345
+```
+
+Then score the element and composite embeddings with the BAG2 model:
+
+```bash
+python model_development/scripts/score_hierarchical_embeddings_with_bag2_model.py \
+  --run-dir model_development/data/interim/example_P12345 \
+  --mode sequence_plus_structure \
+  --out-prefix model_development/data/interim/example_P12345_bag2
+```
+
+This writes scored element and composite tables, including `predicted_probability` and `predicted_logit`, which you can sort to identify the highest-scoring motifs.
+
 ## Full reproduction
 `model_development/docs/reproduction.md` contains both:
 - a fast path using the saved intermediates in this repo

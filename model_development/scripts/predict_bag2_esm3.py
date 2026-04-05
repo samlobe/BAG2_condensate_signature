@@ -10,9 +10,6 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 
-from structural_hierarchical_embed.esm.client import ESM3Client
-from structural_hierarchical_embed.esm.embed import embed_pdb_full, embed_sequence
-from structural_hierarchical_embed.io.fasta import read_single_fasta
 
 
 def load_artifact(base: Path) -> tuple[dict, dict[str, np.ndarray]]:
@@ -78,12 +75,19 @@ def main() -> None:
     meta, arr = load_artifact(artifact_base)
 
     if input_kind == 'sequence_plus_structure':
+        from structural_hierarchical_embed.esm.client import ESM3Client
+        from structural_hierarchical_embed.esm.embed import embed_pdb_full
+
         client = ESM3Client()
         protein_id = args.protein_id or args.pdb.stem.replace('AF-', '').replace('-F1-model', '')
         df = embed_pdb_full(client, args.pdb, protein_id, mode='sequence_plus_structure', include_low_plddt_coords=True)
         vec = extract_vector_from_df(df)
         source_desc = f'pdb:{args.pdb}'
     elif input_kind == 'sequence_only':
+        from structural_hierarchical_embed.esm.client import ESM3Client
+        from structural_hierarchical_embed.esm.embed import embed_sequence
+        from structural_hierarchical_embed.io.fasta import read_single_fasta
+
         client = ESM3Client()
         if args.fasta is not None:
             header, sequence = read_single_fasta(args.fasta)
