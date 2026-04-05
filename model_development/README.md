@@ -14,3 +14,5 @@ This directory contains the public manuscript workflow for the IFN BAG2 condensa
 ## Typical use
 - Run `make fastpath` from the repository root to regenerate the main manuscript summaries from saved intermediates.
 - Follow `docs/reproduction.md` if you want to download FASTAs/structures and rerun the heavier workflow.
+
+For a quick description of the individual command-line entrypoints, see `scripts/README.md`.

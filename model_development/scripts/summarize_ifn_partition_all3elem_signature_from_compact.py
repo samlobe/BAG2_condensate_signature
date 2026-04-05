@@ -1,6 +1,11 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+"""Summarize the manuscript-facing acidic motif signature.
+
+Earlier exploratory analyses considered a broader panel of candidate features, including each amino acid individually and grouped composition features such as acidic, positive, charged, polar, hydrophobic, aromatic, amide, exposed-only fractions, and net-charge summaries. The public manuscript workflow keeps the compact analysis focused on the four charge features retained in the final results because acidic residue content was the strongest and most stable signal across the rebuilt IFN-partition cohort.
+"""
+
 import argparse
 import json
 from pathlib import Path

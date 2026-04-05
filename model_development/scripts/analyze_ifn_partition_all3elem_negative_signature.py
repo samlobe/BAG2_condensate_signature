@@ -8,7 +8,7 @@ from pathlib import Path
 import pandas as pd
 from scipy.stats import mannwhitneyu
 
-from analyze_ifn_partition_motif_signatures import (
+from _motif_signature_utils import (
     ROOT,
     collect_cached_rows,
     collect_missing_rows,
